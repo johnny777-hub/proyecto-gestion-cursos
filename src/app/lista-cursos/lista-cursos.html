@@ -1,0 +1,27 @@
+<section class="container my-4">
+  <h2 class="mb-4 text-primary fw-bold">{{ titulo }}</h2>
+
+  <!-- Este de aqui es el formulario hijo -->
+  <app-cursos-form (cursoAgregado)="agregarCurso($event)"></app-cursos-form>
+
+  <!-- aqui muestro la lista de cursos con un ngIF -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-secondary text-white">
+      <h5 class="mb-0">Listado de Cursos ({{ cursos.length }})</h5>
+    </div>
+    <div class="card-body">
+
+      <div *ngIf="cursos.length === 0" class="text-center text-muted py-3">
+        No hay cursos registrados
+      </div>
+
+      <!-- aqui los hijos de cada curso mostrados con tarjetas -->
+      <app-cursos-item
+        *ngFor="let curso of cursos"
+        [curso]="curso"
+        (cursoEliminado)="eliminarCurso($event)"
+      ></app-cursos-item>
+
+    </div>
+  </div>
+</section>

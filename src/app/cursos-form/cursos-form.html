@@ -1,0 +1,44 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Agregar Nuevo Curso</h5>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-5">
+        <label class="form-label fw-bold">Nombre del Curso</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Ej: Matematicas 1"
+          [(ngModel)]="nombre"
+        />
+      </div>
+      <div class="col-md-5">
+        <label class="form-label fw-bold">Docente</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Ej: Ing. Maria Piguabe"
+          [(ngModel)]="docente"
+        />
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <div class="form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="activoCheck"
+            [(ngModel)]="activo"
+          />
+          <label class="form-check-label" for="activoCheck">Activo</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button class="btn btn-success" (click)="agregarCurso()">
+        Agregar Curso
+      </button>
+    </div>
+  </div>
+</div>
